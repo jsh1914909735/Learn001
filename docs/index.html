@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LearnChinese · Mandarin for teachers</title><link rel="stylesheet" href="style.css"></head>
+<body><header><button id="home"><b>中</b> LearnChinese</button><span id="total"></span><button id="account" hidden>Sign in</button></header>
+<main>
+<p role="status" id="status"></p>
+<section id="hub">
+<div class="hero"><div><small>MANDARIN FOR TEACHERS</small><h1>From hello<br>to the classroom.</h1><p>Learn practical Chinese in 30 short lessons. Listen, read and try a quick quiz.</p><button class="primary" id="start">Start learning →</button></div>
+<div class="art" aria-hidden="true"><strong>你好</strong><i>nǐ hǎo</i></div></div>
+<div class="row"><h2>Your courses</h2><button id="export">↓ Study notes (.md)</button></div>
+<div id="cards"></div>
+<p id="mode">Guest · Progress stays in this browser.</p>
+</section>
+<section id="lesson" hidden>
+<button id="close">← All courses</button>
+<article><small id="number"></small><h2 id="title"></h2><p id="intro"></p>
+<div id="examples"></div><p id="sound" role="status"></p>
+<div id="practice"><h3>Quick quiz</h3><p id="question"></p><div id="answers"></div><p role="status" id="feedback"></p></div>
+<div class="row"><button id="prev">← Previous</button><button id="next" class="primary">Next lesson →</button></div>
+</article></section>
+</main>
+<dialog><form><h2>Save progress online</h2><p>Guest progress stays separate on this device.</p>
+<label>Email<input type="email" required autocomplete="email"></label>
+<label>Password<input type="password" required minlength="8" autocomplete="current-password"></label>
+<p id="message" role="status"></p><button class="primary">Sign in</button> <button value="new">Sign up</button> <button type="button" id="cancel">Cancel</button></form></dialog>
+<script src="config.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
