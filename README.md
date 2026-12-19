@@ -108,9 +108,21 @@ git commit -m "Update lessons and website"
 git push origin HEAD:main
 ```
 
-## 三、启用 Supabase（可选）
+## 三、邮箱账号与学习记录
 
-未配置时隐藏登录入口，所有内置课程均可用。云端模式依赖网络、Supabase 和 jsDelivr。只在新建的空项目执行以下初始化，避免与已有同名表冲突。
+1. 在首页选择 **Sign up**，填写邮箱、至少 8 位密码并再次确认密码。打开邮箱中的确认链接，回到网站选择 **Sign in** 登录。邮箱验证由 Supabase Auth 处理。
+2. 点击 **Learning history** 查看三门课的完成数、已完成课时和首次完成时间。记录按时间倒序显示，点击 **Review** 重新练习。每课首次答对计为完成，重复练习不会增加完成数。旧版访客进度可能没有日期。
+3. 登录、答对、打开记录、网络恢复或返回页面时会同步。**Synced** 显示最近成功时间。出现 **Not synced** 时保留当前浏览器数据，网络恢复后点击 **Sync now**。请等同步成功后再清除本地数据。
+4. 换设备登录同一个账号，打开 Learning history 核对记录。**Sign out** 仅退出本机。访客与账号记录分开，不自动合并。
+5. 管理员在 [Supabase URL Configuration](https://supabase.com/dashboard/project/zekhnhdzkuhdsloqfdbp/auth/url-configuration) 核对 Site URL 为 https://jsh1914909735.github.io/Learn001/ ，确保邮箱确认后返回正确页面。
+
+### 数据库与权限
+
+公开课程和已发布题目允许读取。user_progress 使用 user_id 与 lesson_id 联合主键，completed_at 记录完成时间。RLS 将读取和新增权限限定在当前账号，访客无权读取，浏览器无更新或删除权限。新增记录时忽略已存在的课时，从而合并不同设备的完成记录。网站不保存明文密码。详见 [邮箱认证](https://supabase.com/docs/guides/auth/passwords) 和 [当前设备登出](https://supabase.com/docs/reference/javascript/auth-signout)。
+
+### 新项目初始化
+
+当前项目已配置公钥并初始化数据库，无需重复执行 SQL。以下初始化步骤供新建项目使用。未配置时登录入口显示设置说明，内置课程仍可用。云端模式依赖网络、Supabase 和 jsDelivr。只在新建的空项目执行以下初始化，避免与已有同名表冲突。
 
 1. 登录 [Supabase](https://supabase.com/dashboard)，新建项目，妥善保存数据库密码。进入 SQL Editor → New query。先复制 schema.sql 全文运行，再单独运行 seed.sql 全文。两个文件各执行一次。
 2. 在 Table Editor 核对 courses 3 行、lessons 30 行、questions 30 行、user_progress 初始 0 行。表结构专用于此项目。每课一题，correct 从 0 开始。题目和答案用于自测，不能用于保密考试。

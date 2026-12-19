@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LearnChinese · Mandarin for teachers</title><link rel="stylesheet" href="style.css"></head>
-<body><header><button id="home"><b>中</b> LearnChinese</button><span id="total"></span><button id="account" hidden>Sign in</button></header>
+<body><header><button id="home"><b>中</b> LearnChinese</button><span id="total"></span><button id="records">Learning history</button><button id="account">Sign in</button><button id="register" class="primary">Sign up</button></header>
 <main>
+<div class="row identity"><span id="mode">Guest · Saved on this device</span><span role="status" id="syncState"></span><button id="sync" hidden>Sync now</button></div>
 <p role="status" id="status"></p>
 <section id="hub">
 <div class="hero"><div><small>MANDARIN FOR TEACHERS</small><h1>From hello<br>to the classroom.</h1><p>Learn practical Chinese in 30 short lessons. Listen, read and try a quick quiz.</p><button class="primary" id="start">Start learning →</button></div>
 <div class="art" aria-hidden="true"><strong>你好</strong><i>nǐ hǎo</i></div></div>
 <div class="row"><h2>Your courses</h2><button id="export">↓ Study notes (.md)</button></div>
 <div id="cards"></div>
-<p id="mode">Guest · Progress stays in this browser.</p>
+
 </section>
 <section id="lesson" hidden>
 <button id="close">← All courses</button>
@@ -19,8 +20,18 @@
 <div class="row"><button id="prev">← Previous</button><button id="next" class="primary">Next lesson →</button></div>
 </article></section>
 </main>
-<dialog><form><h2>Save progress online</h2><p>Guest progress stays separate on this device.</p>
-<label>Email<input type="email" required autocomplete="email"></label>
-<label>Password<input type="password" required minlength="8" autocomplete="current-password"></label>
-<p id="message" role="status"></p><button class="primary">Sign in</button> <button value="new">Sign up</button> <button type="button" id="cancel">Cancel</button></form></dialog>
+<dialog id="auth" aria-labelledby="authTitle">
+<div class="row"><h2 id="authTitle">Sign in</h2><button id="cancel" aria-label="Close">×</button></div>
+<p id="setup" hidden>Cloud accounts are not connected yet. You can keep learning as a guest. To enable accounts, the site owner needs to configure Supabase in docs/config.js.</p>
+<form id="credentials" hidden>
+<p>Sync your lessons across devices. Guest history stays separate.</p>
+<label>Email<input id="email" type="email" required autocomplete="email"></label>
+<label>Password<input id="password" type="password" required autocomplete="current-password"></label>
+<label id="repeatLabel" hidden>Confirm password<input id="repeat" type="password" autocomplete="new-password"></label>
+<p id="message" role="status"></p><button id="submit" class="primary">Sign in</button>
+<button id="switch" type="button">Create an account</button></form></dialog>
+<dialog id="history" aria-labelledby="historyTitle">
+<div class="row"><h2 id="historyTitle">Learning history</h2><button id="dismiss" aria-label="Close history">×</button></div>
+<p id="owner"></p><div id="summary"></div><p id="historyStatus" role="status"></p>
+<div id="entries"></div></dialog>
 <script src="config.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
